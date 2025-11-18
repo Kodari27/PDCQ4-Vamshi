@@ -1,0 +1,15 @@
+<!doctype html>
+<html>
+  <head><meta charset="utf-8"><title>Profile</title></head>
+  <body style="font-family: Arial, sans-serif; padding: 30px;">
+    <h2>Hello {{ user.name }} <a href="/logout" style="font-size:14px">[Sign out]</a></h2>
+    <p>You are signed in with: <b>{{ user.email }}</b></p>
+    {% if user.picture %}
+      <p><img src="{{ user.picture }}" alt="avatar" width="80" style="border-radius:40px" /></p>
+    {% endif %}
+    <p>Current India Time: {{ india_time }}</p>
+
+    <hr>
+    <p><a href="/design"><i>Go to Printing Design</i></a></p>
+  </body>
+</html>

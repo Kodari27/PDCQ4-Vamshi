@@ -1,0 +1,18 @@
+# Ignore virtual environment
+env/
+venv/
+ENV/
+
+# Ignore Python cache
+__pycache__/
+*.pyc
+
+# Ignore environment variables
+*.env
+
+# Ignore Google OAuth credentials
+credentials.json
+
+# Ignore OS files
+.DS_Store
+Thumbs.db
