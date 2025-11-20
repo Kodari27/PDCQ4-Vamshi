@@ -148,7 +148,6 @@ def generate():
     for i in range(range_len):
         d = abs(mid - i)
         width = W - 2 * d
-
         # rotated string for this row
         start = i % L
         rotated = S[start:] + S[:start]
@@ -160,12 +159,14 @@ def generate():
         # build the line with cyclic indexing when needed
         if width == 1:
             line = rotated[0]
-        elif is_cont:
-            line = ''.join(rotated[k % L] for k in range(width))
+        elif n//2 == i:
+            left = rotated[0]
+            right = rotated[(width - 1) % L]
+            line = left + "-" * (width//2 - 1) + "|" + "-" * (width//2 - 1) + right
         else:
             left = rotated[0]
             right = rotated[(width - 1) % L]
-            line = left + "-" * (width - 2) + right
+            line = left + " " * (width//2 - 1) + "|" + " " * (width//2 - 1) + right
         output_lines.append(line)
 
     # join with newline and return
